@@ -2,3 +2,5 @@ DescripcionPosiciones.xlsx
 MedicionesPreliminares.rar
 .vscode/
 data_extracted/
+outputs/hito2/imagenes/
+__pycache__/
