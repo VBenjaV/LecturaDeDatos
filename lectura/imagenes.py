@@ -57,9 +57,22 @@ def temperature_to_image(
     imagen_color: BGR con el colormap aplicado, pensada para presentacion.
     """
     gray_small = normalize_to_uint8(temps, vmin=vmin, vmax=vmax, clip_percentiles=clip_percentiles)
+    return colorize_small_gray(gray_small, upscale=upscale, colormap=colormap)
+
+
+def colorize_small_gray(
+    gray_small: np.ndarray,
+    upscale: int = DEFAULT_UPSCALE,
+    colormap: int | None = DEFAULT_COLORMAP,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Reescala y colorea una imagen uint8 ya normalizada a resolucion nativa (24x32).
+
+    Se expone aparte de temperature_to_image para que el Hito 3 pueda filtrar en
+    resolucion nativa (donde el kernel realmente cubre varios pixeles del sensor)
+    y despues mostrar el resultado con el mismo upscale/colormap que la version sin filtrar.
+    """
     h, w = gray_small.shape
     gray = cv2.resize(gray_small, (w * upscale, h * upscale), interpolation=cv2.INTER_CUBIC)
-
     color = cv2.applyColorMap(gray, colormap) if colormap is not None else cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR)
     return gray, color
 
