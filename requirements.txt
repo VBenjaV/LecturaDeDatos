@@ -4,3 +4,4 @@ openpyxl
 matplotlib
 opencv-python
 Pillow
+scikit-learn
