@@ -1,10 +1,10 @@
 """Hito 5 - Imagenes de segmentacion por registro.
 
-Para cada registro disponible, genera una imagen combinada (original filtrada | Otsu+conexas
-| KMeans | DBSCAN) y la guarda en outputs/hito5/imagenes/ -- para poder revisar manualmente,
-registro por registro, como se comporta cada metodo (complementa la comparacion agregada
-de hito5_segmentacion_comparada.py, que solo muestra 3 escenas de muestra, y las metricas
-de hito5_metricas_segmentacion.py, que son solo numeros).
+Para cada registro disponible, genera una imagen combinada (original filtrada | threshold
+fijo | Otsu+conexas | KMeans | DBSCAN | watershed) y la guarda en outputs/hito5/imagenes/ --
+para poder revisar manualmente, registro por registro, como se comporta cada metodo
+(complementa la comparacion agregada de hito5_segmentacion_comparada.py, que solo muestra
+unas pocas escenas de muestra, y las metricas de hito5_metricas_segmentacion.py).
 
 Uso:
     py scripts/hito5_segmentacion_imagenes.py
@@ -25,7 +25,14 @@ from lectura.dataset import build_index  # noqa: E402
 from lectura.filtros import filtro_gaussiano  # noqa: E402
 from lectura.imagenes import colorize_small_gray, normalize_to_uint8, pick_representative_frame  # noqa: E402
 from lectura.log_reader import read_log_file  # noqa: E402
-from lectura.segmentacion import componentes_conexas, segmentar_dbscan, segmentar_kmeans, segmentar_otsu  # noqa: E402
+from lectura.segmentacion import (  # noqa: E402
+    componentes_conexas,
+    segmentar_dbscan,
+    segmentar_kmeans,
+    segmentar_otsu,
+    segmentar_threshold_fijo,
+    segmentar_watershed,
+)
 
 DATA_DIR = ROOT / "data_extracted"
 XLSX_PATH = ROOT / "DescripcionPosiciones.xlsx"
@@ -76,6 +83,16 @@ def _colorear_clusters(gray_shape: tuple[int, int], coords: np.ndarray, etiqueta
     return cv2.resize(color, (w * UPSCALE, h * UPSCALE), interpolation=cv2.INTER_NEAREST)
 
 
+def _colorear_watershed(marcadores: np.ndarray) -> np.ndarray:
+    """1 = fondo (negro), -1 = borde (blanco), 2.. = cada blob con un color de la paleta."""
+    color = np.zeros((*marcadores.shape, 3), dtype=np.uint8)
+    color[marcadores == -1] = (255, 255, 255)
+    for etiqueta in sorted(set(marcadores.flatten()) - {1, -1}):
+        color[marcadores == etiqueta] = _PALETA_CLUSTERS[(etiqueta - 2) % len(_PALETA_CLUSTERS)]
+    h, w = marcadores.shape
+    return cv2.resize(color, (w * UPSCALE, h * UPSCALE), interpolation=cv2.INTER_NEAREST)
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -93,6 +110,8 @@ def main() -> None:
 
             _, color_original = colorize_small_gray(gray)
 
+            mascara_fijo = segmentar_threshold_fijo(gray)
+
             mascara_otsu = segmentar_otsu(gray)
             n_blobs = len(componentes_conexas(mascara_otsu))
 
@@ -101,11 +120,16 @@ def main() -> None:
             coords, etiquetas_db = segmentar_dbscan(mascara_otsu)
             n_clusters = len(set(etiquetas_db) - {-1})
 
+            marcadores_ws = segmentar_watershed(gray, mascara_otsu)
+            n_blobs_ws = len(set(marcadores_ws.flatten()) - {1, -1})
+
             paneles = [
                 _con_rotulo(color_original, "Original (filtrada)"),
+                _con_rotulo(_upscale_mascara(mascara_fijo), "Threshold fijo"),
                 _con_rotulo(_upscale_mascara(mascara_otsu), f"Otsu+conexas ({n_blobs} blobs)"),
                 _con_rotulo(_upscale_mascara(mascara_kmeans), "KMeans (k=2)"),
                 _con_rotulo(_colorear_clusters(gray.shape, coords, etiquetas_db), f"DBSCAN ({n_clusters} clusters)"),
+                _con_rotulo(_colorear_watershed(marcadores_ws), f"Watershed ({n_blobs_ws} blobs)"),
             ]
             combinada = cv2.hconcat(paneles)
 

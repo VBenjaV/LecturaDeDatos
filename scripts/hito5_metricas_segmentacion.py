@@ -1,8 +1,8 @@
 """Hito 5 - Metricas cuantitativas de segmentacion sobre todo el dataset.
 
-Para cada registro disponible, aplica Otsu+conexas, KMeans y DBSCAN al frame
-representativo (filtrado con gaussiano) y guarda metricas para comparar donde
-coinciden y donde se diferencian los 3 enfoques.
+Para cada registro disponible, aplica threshold fijo, Otsu+conexas, KMeans, DBSCAN y
+watershed al frame representativo (filtrado con gaussiano) y guarda metricas para
+comparar donde coinciden y donde se diferencian los enfoques.
 
 Uso:
     py scripts/hito5_metricas_segmentacion.py
@@ -21,7 +21,14 @@ from lectura.dataset import build_index  # noqa: E402
 from lectura.filtros import filtro_gaussiano  # noqa: E402
 from lectura.imagenes import normalize_to_uint8, pick_representative_frame  # noqa: E402
 from lectura.log_reader import read_log_file  # noqa: E402
-from lectura.segmentacion import componentes_conexas, segmentar_dbscan, segmentar_kmeans, segmentar_otsu  # noqa: E402
+from lectura.segmentacion import (  # noqa: E402
+    componentes_conexas,
+    segmentar_dbscan,
+    segmentar_kmeans,
+    segmentar_otsu,
+    segmentar_threshold_fijo,
+    segmentar_watershed,
+)
 
 DATA_DIR = ROOT / "data_extracted"
 XLSX_PATH = ROOT / "DescripcionPosiciones.xlsx"
@@ -38,6 +45,9 @@ def main() -> None:
         frame = pick_representative_frame(frames)
         gray = filtro_gaussiano(normalize_to_uint8(frame.temperatures))
 
+        mascara_fijo = segmentar_threshold_fijo(gray)
+        area_fijo = int((mascara_fijo == 255).sum())
+
         mascara_otsu = segmentar_otsu(gray)
         blobs = componentes_conexas(mascara_otsu)
         area_otsu = int((mascara_otsu == 255).sum())
@@ -49,16 +59,23 @@ def main() -> None:
         n_clusters_dbscan = len(set(etiquetas_db) - {-1})
         n_ruido_dbscan = int((etiquetas_db == -1).sum())
 
+        marcadores_ws = segmentar_watershed(gray, mascara_otsu)
+        n_blobs_watershed = len(set(marcadores_ws.flatten()) - {1, -1})
+
         filas.append(
             {
                 "registro": int(fila["registro"]),
                 "descripcion": fila["descripcion"],
+                "area_fijo": area_fijo,
                 "area_otsu": area_otsu,
+                "diferencia_area_fijo_otsu": abs(area_fijo - area_otsu),
                 "n_blobs_otsu": len(blobs),
                 "area_kmeans": area_kmeans,
                 "diferencia_area_otsu_kmeans": abs(area_otsu - area_kmeans),
                 "n_clusters_dbscan": n_clusters_dbscan,
                 "n_ruido_dbscan": n_ruido_dbscan,
+                "n_blobs_watershed": n_blobs_watershed,
+                "watershed_separo_mas_que_otsu": n_blobs_watershed > len(blobs),
             }
         )
 
@@ -68,7 +85,13 @@ def main() -> None:
 
     print(f"Metricas de {len(metricas)} registros guardadas en {OUT_PATH}\n")
 
-    print("Otsu vs KMeans (deberian coincidir casi siempre en datos bimodales):")
+    print("Threshold fijo vs Otsu (el fijo no se adapta por escena):")
+    coinciden_fijo = (metricas["diferencia_area_fijo_otsu"] == 0).sum()
+    print(f"  Mascaras identicas en {coinciden_fijo}/{len(metricas)} registros ({coinciden_fijo / len(metricas):.0%})")
+    print(f"  Diferencia de area promedio cuando no coinciden: "
+          f"{metricas.loc[metricas['diferencia_area_fijo_otsu'] > 0, 'diferencia_area_fijo_otsu'].mean():.1f}px")
+
+    print("\nOtsu vs KMeans (deberian coincidir casi siempre en datos bimodales):")
     coinciden = (metricas["diferencia_area_otsu_kmeans"] == 0).sum()
     print(f"  Mascaras identicas en {coinciden}/{len(metricas)} registros ({coinciden / len(metricas):.0%})")
     print(f"  Diferencia de area promedio cuando no coinciden: "
@@ -83,6 +106,12 @@ def main() -> None:
     print(f"  {len(con_ruido)}/{len(metricas)} registros con al menos 1px de ruido")
     if not con_ruido.empty:
         print(f"  Promedio de ruido quitado en esos casos: {con_ruido['n_ruido_dbscan'].mean():.1f}px")
+
+    print("\nWatershed -- registros donde separo mas blobs que Otsu+conexas (blob fusionado):")
+    separo_mas = metricas[metricas["watershed_separo_mas_que_otsu"]]
+    print(f"  {len(separo_mas)}/{len(metricas)} registros")
+    if not separo_mas.empty:
+        print(separo_mas[["registro", "descripcion", "n_blobs_otsu", "n_blobs_watershed"]].to_string(index=False))
 
 
 if __name__ == "__main__":

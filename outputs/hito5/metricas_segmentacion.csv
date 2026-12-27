@@ -1,138 +1,138 @@
-﻿registro,descripcion,area_otsu,n_blobs_otsu,area_kmeans,diferencia_area_otsu_kmeans,n_clusters_dbscan,n_ruido_dbscan
-1,Mirko de pie en posición1,54,1,54,0,1,0
-2,Mirko de pie en posición1,59,1,59,0,1,1
-3,Mirko de pie en posición1,52,1,52,0,1,0
-4,Mirko de pie en posición1,54,1,54,0,1,0
-5,Mirko de pie en posición1,57,1,57,0,1,0
-6,silla cuadrante 1 mirko cuadrante 9,57,2,57,0,2,0
-7,silla cuadrante 2 mirko cuadrante 9,57,2,57,0,2,0
-8,silla cuadrante 3 mirko cuadrante 1,57,2,57,0,2,0
-9,silla cuadrante 4 mirko cuadrante 1,57,2,57,0,2,0
-10,silla cuadrante 5 (centro) mirko cuadrante 1,59,2,59,0,2,0
-11,Mirko de pie posición 1,64,2,64,0,2,0
-12,Mirko de pie posición 2,63,3,63,0,3,0
-13,Mirko de pie posición 3,62,1,62,0,1,0
-14,Mirko de pie posición 4,36,1,36,0,1,0
-15,Mirko de pie posición 5,67,2,67,0,2,0
-16,Mirko de pie posición 6,112,1,112,0,1,0
-17,Mirko de pie posición 7,80,1,80,0,1,1
-18,Mirko de pie posición 8,546,3,546,0,3,0
-19,Mirko de pie posición 9,55,2,55,0,1,2
-20,Mirko de pie posición 10,54,2,54,0,2,0
-21,Mirko de pie posición 11,72,2,72,0,2,0
-22,Mirko de pie posición 12,56,3,57,1,3,0
-23,Diego de pie posición 1,58,2,60,2,2,0
-24,Diego de pie posición 2,62,2,62,0,2,0
-25,Diego de pie posición 3,60,1,60,0,1,0
-26,Diego de pie posición 4,36,1,37,1,1,0
-27,Diego de pie posición 5,36,1,37,1,1,0
-28,Diego de pie posición 6,51,2,51,0,2,0
-29,Diego de pie posición 7,118,1,118,0,1,0
-30,Diego de pie posición 8,90,2,90,0,1,2
-31,Diego de pie posición 9,53,5,53,0,5,0
-32,Diego de pie posición 10,52,2,52,0,2,0
-33,Diego de pie posición 11,84,2,84,0,2,0
-34,Diego de pie posición 12,61,2,61,0,2,0
-35,Javier de pie posición 1,58,2,58,0,1,3
-36,Javier de pie posición 2,58,2,58,0,1,2
-37,Javier de pie posición 3,66,1,66,0,1,0
-38,Javier de pie posición 4,37,1,37,0,1,0
-39,Javier de pie posición 5,50,1,50,0,1,0
-40,Javier de pie posición 6,115,1,115,0,1,0
-41,Javier de pie posición 7,92,2,92,0,2,0
-42,Javier de pie posición 8,42,3,36,6,2,2
-43,Javier de pie posición 9,56,1,56,0,1,0
-44,Javier de pie posición 10,58,1,58,0,1,1
-45,Javier de pie posición 11,61,1,61,0,1,1
-46,Javier de pie posición 12,59,5,59,0,4,2
-47,Mirko sentado posición 1,99,2,99,0,2,0
-48,Mirko sentado posición 2,79,1,79,0,1,0
-49,Mirko sentado posición 3,83,2,83,0,1,2
-50,Mirko sentado posición 4,58,2,58,0,2,0
-51,Mirko sentado posición centro,82,2,82,0,2,0
-52,Diego sentado posición 1,103,1,103,0,1,1
-53,Diego sentado posición 2,74,2,74,0,1,2
-54,Diego sentado posición 3,87,2,86,1,2,0
-55,Diego sentado posición 4,39,2,40,1,2,0
-56,Diego sentado posición centrado,86,2,86,0,2,0
-57,Javier sentado posición 1,97,2,97,0,1,2
-58,Javier sentado posición 2,69,1,69,0,1,0
-59,Javier sentado posición 3,79,1,79,0,1,0
-60,Javier sentado posición 4,55,2,55,0,2,0
-61,Javier sentado centro,94,1,94,0,1,1
-62,M1D2,96,2,94,2,2,0
-63,M1D4,88,3,88,0,2,2
-64,M1D3,145,2,145,0,2,0
-65,M1D5,174,2,174,0,2,0
-66,J1D2,112,2,112,0,2,0
-67,J1D4,93,2,93,0,2,1
-68,J1D3,140,2,140,0,2,0
-69,J1D5,177,1,177,0,1,0
-70,Mirko de pie a sentado 1,83,1,83,0,1,0
-71,Mirko de pie a sentado 1,85,1,84,1,1,1
-72,Mirko de pie a sentado 2,81,1,81,0,1,0
-73,Mirko de pie a sentado 2,78,1,78,0,1,0
-74,Mirko de pie a sentado 3,99,1,99,0,1,0
-75,Mirko de pie a sentado 3,96,1,96,0,1,0
-76,Mirko de pie a sentado 4,47,2,47,0,2,0
-77,Mirko de pie a sentado 4,46,1,46,0,1,1
-78,Javier de pie a sentado 1,90,2,90,0,2,0
-79,Javier de pie a sentado 1,92,1,92,0,1,1
-80,Javier de pie a sentado 2,78,1,78,0,1,0
-81,Javier de pie a sentado 2,83,1,83,0,1,1
-82,Javier de pie a sentado 3,102,1,102,0,1,0
-83,Javier de pie a sentado 3,106,1,106,0,1,0
-84,Javier de pie a sentado 4,52,2,52,0,2,0
-85,Javier de pie a sentado 4,61,2,61,0,2,0
-86,Diego de pie a sentado 1,109,1,109,0,1,1
-87,Diego de pie a sentado 1,107,1,107,0,1,1
-88,Diego de pie a sentado 2,68,1,68,0,1,0
-89,Diego de pie a sentado 2,69,1,69,0,1,0
-90,Diego de pie a sentado 3,103,1,103,0,1,0
-91,Diego de pie a sentado 3,104,1,104,0,1,0
-92,Diego de pie a sentado 4,46,2,46,0,2,0
-93,Diego de pie a sentado 4,39,2,39,0,2,0
-94,Mirko de pie a prono de 1 a 2,76,1,76,0,1,0
-95,Mirko de pie a prono de 1 a 2,73,1,73,0,1,0
-96,Mirko de pie a prono de 2 a 4,55,1,55,0,1,0
-97,Mirko de pie a prono de 2 a 4,56,1,56,0,1,0
-98,Mirko de pie a prono de 4 a 3,108,2,108,0,2,0
-99,Mirko de pie a prono de 4 a 3,107,1,107,0,1,1
-100,Mirko de pie a prono de 3 a 1,96,1,96,0,1,0
-101,Mirko de pie a prono de 3 a 1,92,1,92,0,1,0
-102,Diego de pie a prono de 1 a 2,81,2,81,0,2,0
-103,Diego de pie a prono de 1 a 2,120,2,120,0,2,0
-104,Diego de pie a prono de 2 a 4,69,1,69,0,1,0
-105,Diego de pie a prono de 2 a 4,63,1,63,0,1,0
-106,Diego de pie a prono de 4 a 3,60,3,60,0,2,0
-107,Diego de pie a prono de 4 a 3,101,2,101,0,2,0
-108,Diego de pie a prono de 3 a 1,100,1,100,0,1,0
-109,Diego de pie a prono de 3 a 1,105,1,105,0,1,0
-110,Javier de pie a prono de 1 a 2,76,1,76,0,1,0
-111,Javier de pie a prono de 1 a 2,94,2,94,0,2,0
-112,Javier de pie a prono de 2 a 4,62,1,62,0,1,0
-113,Javier de pie a prono de 2 a 4,58,1,57,1,1,0
-114,Javier de pie a prono de 4 a 3,101,2,101,0,2,0
-115,Javier de pie a prono de 4 a 3,91,2,91,0,2,0
-116,Javier de pie a prono de 3 a 1,88,2,88,0,1,0
-117,Javier de pie a prono de 3 a 1,78,1,78,0,1,0
-118,Mirko vuelta entra 4 sale 1,141,2,141,0,2,0
-119,Mirko vuelta entra 4 sale 1,113,2,113,0,2,0
-120,Mirko vuelta entra 4 sale 1,81,2,81,0,2,0
-121,Mirko vuelta entra 4 sale 1,90,2,90,0,2,0
-122,Diego vuelta entra 4 sale 1,99,2,99,0,2,0
-123,Diego vuelta entra 4 sale 1,123,2,126,3,2,0
-124,Diego vuelta entra 4 sale 1,132,2,132,0,2,0
-125,Diego vuelta entra 4 sale 1,149,2,149,0,2,0
-126,Javier vuelta entra 4 sale 1,123,2,123,0,2,0
-127,Javier vuelta entra 4 sale 1,110,2,110,0,2,0
-128,Javier vuelta entra 4 sale 1,103,2,103,0,2,0
-129,Javier vuelta entra 4 sale 1,72,1,72,0,1,0
-130,Persona y persona Estática- dinámica 1,143,2,143,0,2,0
-131,Persona y persona Estática- dinámica 2,137,2,137,0,2,0
-132,Persona y persona Estática- dinámica 3,139,1,139,0,1,0
-133,Persona y persona Estática- dinámica 4,163,2,163,0,2,0
-134,Persona y persona Estática- dinámica 5,177,1,177,0,1,0
-135,Persona y persona Estática- dinámica 6,157,1,157,0,1,0
-136,Lila y Diego caminando,127,2,124,3,2,0
-137,Lila quieta y diego caminando,177,1,177,0,1,0
+﻿registro,descripcion,area_fijo,area_otsu,diferencia_area_fijo_otsu,n_blobs_otsu,area_kmeans,diferencia_area_otsu_kmeans,n_clusters_dbscan,n_ruido_dbscan,n_blobs_watershed,watershed_separo_mas_que_otsu
+1,Mirko de pie en posición1,64,54,10,1,54,0,1,0,1,False
+2,Mirko de pie en posición1,67,59,8,1,59,0,1,1,1,False
+3,Mirko de pie en posición1,54,52,2,1,52,0,1,0,1,False
+4,Mirko de pie en posición1,60,54,6,1,54,0,1,0,1,False
+5,Mirko de pie en posición1,67,57,10,1,57,0,1,0,1,False
+6,silla cuadrante 1 mirko cuadrante 9,61,57,4,2,57,0,2,0,1,False
+7,silla cuadrante 2 mirko cuadrante 9,55,57,2,2,57,0,2,0,1,False
+8,silla cuadrante 3 mirko cuadrante 1,65,57,8,2,57,0,2,0,1,False
+9,silla cuadrante 4 mirko cuadrante 1,69,57,12,2,57,0,2,0,1,False
+10,silla cuadrante 5 (centro) mirko cuadrante 1,60,59,1,2,59,0,2,0,1,False
+11,Mirko de pie posición 1,65,64,1,2,64,0,2,0,1,False
+12,Mirko de pie posición 2,91,63,28,3,63,0,3,0,1,False
+13,Mirko de pie posición 3,67,62,5,1,62,0,1,0,1,False
+14,Mirko de pie posición 4,52,36,16,1,36,0,1,0,1,False
+15,Mirko de pie posición 5,69,67,2,2,67,0,2,0,1,False
+16,Mirko de pie posición 6,92,112,20,1,112,0,1,0,1,False
+17,Mirko de pie posición 7,78,80,2,1,80,0,1,1,1,False
+18,Mirko de pie posición 8,573,546,27,3,546,0,3,0,1,False
+19,Mirko de pie posición 9,58,55,3,2,55,0,1,2,1,False
+20,Mirko de pie posición 10,57,54,3,2,54,0,2,0,1,False
+21,Mirko de pie posición 11,78,72,6,2,72,0,2,0,1,False
+22,Mirko de pie posición 12,70,56,14,3,57,1,3,0,2,False
+23,Diego de pie posición 1,61,58,3,2,60,2,2,0,1,False
+24,Diego de pie posición 2,62,62,0,2,62,0,2,0,1,False
+25,Diego de pie posición 3,63,60,3,1,60,0,1,0,1,False
+26,Diego de pie posición 4,45,36,9,1,37,1,1,0,1,False
+27,Diego de pie posición 5,45,36,9,1,37,1,1,0,1,False
+28,Diego de pie posición 6,60,51,9,2,51,0,2,0,1,False
+29,Diego de pie posición 7,101,118,17,1,118,0,1,0,1,False
+30,Diego de pie posición 8,94,90,4,2,90,0,1,2,1,False
+31,Diego de pie posición 9,274,53,221,5,53,0,5,0,2,False
+32,Diego de pie posición 10,47,52,5,2,52,0,2,0,1,False
+33,Diego de pie posición 11,88,84,4,2,84,0,2,0,1,False
+34,Diego de pie posición 12,61,61,0,2,61,0,2,0,1,False
+35,Javier de pie posición 1,62,58,4,2,58,0,1,3,1,False
+36,Javier de pie posición 2,62,58,4,2,58,0,1,2,1,False
+37,Javier de pie posición 3,87,66,21,1,66,0,1,0,1,False
+38,Javier de pie posición 4,50,37,13,1,37,0,1,0,1,False
+39,Javier de pie posición 5,61,50,11,1,50,0,1,0,1,False
+40,Javier de pie posición 6,121,115,6,1,115,0,1,0,1,False
+41,Javier de pie posición 7,90,92,2,2,92,0,2,0,1,False
+42,Javier de pie posición 8,44,42,2,3,36,6,2,2,2,False
+43,Javier de pie posición 9,71,56,15,1,56,0,1,0,1,False
+44,Javier de pie posición 10,55,58,3,1,58,0,1,1,1,False
+45,Javier de pie posición 11,69,61,8,1,61,0,1,1,1,False
+46,Javier de pie posición 12,73,59,14,5,59,0,4,2,2,False
+47,Mirko sentado posición 1,88,99,11,2,99,0,2,0,1,False
+48,Mirko sentado posición 2,85,79,6,1,79,0,1,0,1,False
+49,Mirko sentado posición 3,83,83,0,2,83,0,1,2,1,False
+50,Mirko sentado posición 4,61,58,3,2,58,0,2,0,1,False
+51,Mirko sentado posición centro,63,82,19,2,82,0,2,0,1,False
+52,Diego sentado posición 1,70,103,33,1,103,0,1,1,1,False
+53,Diego sentado posición 2,75,74,1,2,74,0,1,2,1,False
+54,Diego sentado posición 3,87,87,0,2,86,1,2,0,1,False
+55,Diego sentado posición 4,86,39,47,2,40,1,2,0,1,False
+56,Diego sentado posición centrado,67,86,19,2,86,0,2,0,1,False
+57,Javier sentado posición 1,94,97,3,2,97,0,1,2,1,False
+58,Javier sentado posición 2,95,69,26,1,69,0,1,0,1,False
+59,Javier sentado posición 3,79,79,0,1,79,0,1,0,1,False
+60,Javier sentado posición 4,57,55,2,2,55,0,2,0,1,False
+61,Javier sentado centro,95,94,1,1,94,0,1,1,1,False
+62,M1D2,85,96,11,2,94,2,2,0,1,False
+63,M1D4,78,88,10,3,88,0,2,2,1,False
+64,M1D3,138,145,7,2,145,0,2,0,2,False
+65,M1D5,141,174,33,2,174,0,2,0,2,False
+66,J1D2,100,112,12,2,112,0,2,0,1,False
+67,J1D4,90,93,3,2,93,0,2,1,1,False
+68,J1D3,120,140,20,2,140,0,2,0,2,False
+69,J1D5,155,177,22,1,177,0,1,0,2,True
+70,Mirko de pie a sentado 1,75,83,8,1,83,0,1,0,1,False
+71,Mirko de pie a sentado 1,72,85,13,1,84,1,1,1,1,False
+72,Mirko de pie a sentado 2,82,81,1,1,81,0,1,0,1,False
+73,Mirko de pie a sentado 2,70,78,8,1,78,0,1,0,1,False
+74,Mirko de pie a sentado 3,92,99,7,1,99,0,1,0,1,False
+75,Mirko de pie a sentado 3,82,96,14,1,96,0,1,0,1,False
+76,Mirko de pie a sentado 4,45,47,2,2,47,0,2,0,1,False
+77,Mirko de pie a sentado 4,57,46,11,1,46,0,1,1,1,False
+78,Javier de pie a sentado 1,90,90,0,2,90,0,2,0,1,False
+79,Javier de pie a sentado 1,96,92,4,1,92,0,1,1,1,False
+80,Javier de pie a sentado 2,83,78,5,1,78,0,1,0,1,False
+81,Javier de pie a sentado 2,99,83,16,1,83,0,1,1,1,False
+82,Javier de pie a sentado 3,83,102,19,1,102,0,1,0,1,False
+83,Javier de pie a sentado 3,97,106,9,1,106,0,1,0,1,False
+84,Javier de pie a sentado 4,55,52,3,2,52,0,2,0,1,False
+85,Javier de pie a sentado 4,64,61,3,2,61,0,2,0,1,False
+86,Diego de pie a sentado 1,113,109,4,1,109,0,1,1,1,False
+87,Diego de pie a sentado 1,85,107,22,1,107,0,1,1,1,False
+88,Diego de pie a sentado 2,74,68,6,1,68,0,1,0,1,False
+89,Diego de pie a sentado 2,168,69,99,1,69,0,1,0,1,False
+90,Diego de pie a sentado 3,63,103,40,1,103,0,1,0,1,False
+91,Diego de pie a sentado 3,86,104,18,1,104,0,1,0,1,False
+92,Diego de pie a sentado 4,52,46,6,2,46,0,2,0,1,False
+93,Diego de pie a sentado 4,44,39,5,2,39,0,2,0,1,False
+94,Mirko de pie a prono de 1 a 2,77,76,1,1,76,0,1,0,1,False
+95,Mirko de pie a prono de 1 a 2,76,73,3,1,73,0,1,0,1,False
+96,Mirko de pie a prono de 2 a 4,58,55,3,1,55,0,1,0,1,False
+97,Mirko de pie a prono de 2 a 4,64,56,8,1,56,0,1,0,1,False
+98,Mirko de pie a prono de 4 a 3,149,108,41,2,108,0,2,0,1,False
+99,Mirko de pie a prono de 4 a 3,134,107,27,1,107,0,1,1,1,False
+100,Mirko de pie a prono de 3 a 1,82,96,14,1,96,0,1,0,1,False
+101,Mirko de pie a prono de 3 a 1,88,92,4,1,92,0,1,0,1,False
+102,Diego de pie a prono de 1 a 2,89,81,8,2,81,0,2,0,1,False
+103,Diego de pie a prono de 1 a 2,143,120,23,2,120,0,2,0,1,False
+104,Diego de pie a prono de 2 a 4,69,69,0,1,69,0,1,0,1,False
+105,Diego de pie a prono de 2 a 4,72,63,9,1,63,0,1,0,1,False
+106,Diego de pie a prono de 4 a 3,85,60,25,3,60,0,2,0,1,False
+107,Diego de pie a prono de 4 a 3,83,101,18,2,101,0,2,0,1,False
+108,Diego de pie a prono de 3 a 1,72,100,28,1,100,0,1,0,1,False
+109,Diego de pie a prono de 3 a 1,97,105,8,1,105,0,1,0,1,False
+110,Javier de pie a prono de 1 a 2,84,76,8,1,76,0,1,0,1,False
+111,Javier de pie a prono de 1 a 2,88,94,6,2,94,0,2,0,1,False
+112,Javier de pie a prono de 2 a 4,67,62,5,1,62,0,1,0,1,False
+113,Javier de pie a prono de 2 a 4,65,58,7,1,57,1,1,0,1,False
+114,Javier de pie a prono de 4 a 3,105,101,4,2,101,0,2,0,1,False
+115,Javier de pie a prono de 4 a 3,102,91,11,2,91,0,2,0,1,False
+116,Javier de pie a prono de 3 a 1,88,88,0,2,88,0,1,0,1,False
+117,Javier de pie a prono de 3 a 1,89,78,11,1,78,0,1,0,1,False
+118,Mirko vuelta entra 4 sale 1,118,141,23,2,141,0,2,0,1,False
+119,Mirko vuelta entra 4 sale 1,109,113,4,2,113,0,2,0,1,False
+120,Mirko vuelta entra 4 sale 1,78,81,3,2,81,0,2,0,1,False
+121,Mirko vuelta entra 4 sale 1,73,90,17,2,90,0,2,0,1,False
+122,Diego vuelta entra 4 sale 1,73,99,26,2,99,0,2,0,1,False
+123,Diego vuelta entra 4 sale 1,72,123,51,2,126,3,2,0,1,False
+124,Diego vuelta entra 4 sale 1,106,132,26,2,132,0,2,0,1,False
+125,Diego vuelta entra 4 sale 1,99,149,50,2,149,0,2,0,1,False
+126,Javier vuelta entra 4 sale 1,104,123,19,2,123,0,2,0,1,False
+127,Javier vuelta entra 4 sale 1,91,110,19,2,110,0,2,0,1,False
+128,Javier vuelta entra 4 sale 1,100,103,3,2,103,0,2,0,1,False
+129,Javier vuelta entra 4 sale 1,97,72,25,1,72,0,1,0,1,False
+130,Persona y persona Estática- dinámica 1,138,143,5,2,143,0,2,0,1,False
+131,Persona y persona Estática- dinámica 2,110,137,27,2,137,0,2,0,1,False
+132,Persona y persona Estática- dinámica 3,116,139,23,1,139,0,1,0,1,False
+133,Persona y persona Estática- dinámica 4,153,163,10,2,163,0,2,0,1,False
+134,Persona y persona Estática- dinámica 5,167,177,10,1,177,0,1,0,1,False
+135,Persona y persona Estática- dinámica 6,142,157,15,1,157,0,1,0,1,False
+136,Lila y Diego caminando,103,127,24,2,124,3,2,0,1,False
+137,Lila quieta y diego caminando,136,177,41,1,177,0,1,0,1,False
