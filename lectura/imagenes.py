@@ -87,12 +87,25 @@ def lidar_to_image(
     dmax: float | None = None,
     clip_percentiles: tuple[float, float] = DEFAULT_CLIP_PERCENTILES,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Convierte una grilla LiDAR (distancias en mm, 8x8) en (imagen_gris, imagen_color).
+    """Convierte una grilla LiDAR (distancias en mm, 8x8) en (imagen_gris, imagen_color)."""
+    gray_small = normalize_lidar_to_uint8(distancias_mm, dmin=dmin, dmax=dmax, clip_percentiles=clip_percentiles)
+    return colorize_small_gray(gray_small, upscale=upscale, colormap=colormap)
 
-    La escala se invierte respecto a normalize_to_uint8: la distancia minima (objeto mas
-    cercano) mapea a 255 (brillante) y la maxima (zona "sin objetivo", tipicamente
-    8000-9300mm en este sensor) mapea a 0 (oscuro) -- asi el sujeto queda visualmente
-    "caliente" igual que en la imagen termica, en vez de al reves.
+
+def normalize_lidar_to_uint8(
+    distancias_mm: np.ndarray,
+    dmin: float | None = None,
+    dmax: float | None = None,
+    clip_percentiles: tuple[float, float] = DEFAULT_CLIP_PERCENTILES,
+) -> np.ndarray:
+    """Escala una grilla LiDAR (mm) a uint8 (0-255), invertida: la distancia minima
+    (objeto mas cercano) mapea a 255 (brillante) y la maxima (zona "sin objetivo",
+    tipicamente 8000-9300mm en este sensor) mapea a 0 (oscuro) -- asi el sujeto queda
+    visualmente "caliente" igual que en la imagen termica, en vez de al reves.
+
+    Se expone aparte de lidar_to_image para que el Hito 4 pueda calcular el espectro de
+    Fourier sobre la misma representacion normalizada que se usa para mostrar la imagen
+    (igual que se hace con normalize_to_uint8 para la termica), no sobre el mm crudo.
     """
     if dmin is None or dmax is None:
         lo, hi = np.percentile(distancias_mm, clip_percentiles)
@@ -104,8 +117,7 @@ def lidar_to_image(
 
     clipped = np.clip(distancias_mm, dmin, dmax)
     scaled = (dmax - clipped) / (dmax - dmin) * 255.0
-    gray_small = scaled.astype(np.uint8)
-    return colorize_small_gray(gray_small, upscale=upscale, colormap=colormap)
+    return scaled.astype(np.uint8)
 
 
 def frame_to_image(frame: Frame, **kwargs) -> tuple[np.ndarray, np.ndarray]:
