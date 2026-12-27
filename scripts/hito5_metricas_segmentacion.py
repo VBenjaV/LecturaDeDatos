@@ -1,0 +1,89 @@
+"""Hito 5 - Metricas cuantitativas de segmentacion sobre todo el dataset.
+
+Para cada registro disponible, aplica Otsu+conexas, KMeans y DBSCAN al frame
+representativo (filtrado con gaussiano) y guarda metricas para comparar donde
+coinciden y donde se diferencian los 3 enfoques.
+
+Uso:
+    py scripts/hito5_metricas_segmentacion.py
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from lectura.dataset import build_index  # noqa: E402
+from lectura.filtros import filtro_gaussiano  # noqa: E402
+from lectura.imagenes import normalize_to_uint8, pick_representative_frame  # noqa: E402
+from lectura.log_reader import read_log_file  # noqa: E402
+from lectura.segmentacion import componentes_conexas, segmentar_dbscan, segmentar_kmeans, segmentar_otsu  # noqa: E402
+
+DATA_DIR = ROOT / "data_extracted"
+XLSX_PATH = ROOT / "DescripcionPosiciones.xlsx"
+OUT_PATH = ROOT / "outputs" / "hito5" / "metricas_segmentacion.csv"
+
+
+def main() -> None:
+    indice = build_index(DATA_DIR, XLSX_PATH)
+    disponibles = indice[indice["disponible"]]
+
+    filas = []
+    for _, fila in disponibles.iterrows():
+        frames = read_log_file(DATA_DIR / fila["archivo_log"])
+        frame = pick_representative_frame(frames)
+        gray = filtro_gaussiano(normalize_to_uint8(frame.temperatures))
+
+        mascara_otsu = segmentar_otsu(gray)
+        blobs = componentes_conexas(mascara_otsu)
+        area_otsu = int((mascara_otsu == 255).sum())
+
+        mascara_kmeans = segmentar_kmeans(gray)
+        area_kmeans = int((mascara_kmeans == 255).sum())
+
+        _, etiquetas_db = segmentar_dbscan(mascara_otsu)
+        n_clusters_dbscan = len(set(etiquetas_db) - {-1})
+        n_ruido_dbscan = int((etiquetas_db == -1).sum())
+
+        filas.append(
+            {
+                "registro": int(fila["registro"]),
+                "descripcion": fila["descripcion"],
+                "area_otsu": area_otsu,
+                "n_blobs_otsu": len(blobs),
+                "area_kmeans": area_kmeans,
+                "diferencia_area_otsu_kmeans": abs(area_otsu - area_kmeans),
+                "n_clusters_dbscan": n_clusters_dbscan,
+                "n_ruido_dbscan": n_ruido_dbscan,
+            }
+        )
+
+    metricas = pd.DataFrame(filas)
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    metricas.to_csv(OUT_PATH, index=False, encoding="utf-8-sig")
+
+    print(f"Metricas de {len(metricas)} registros guardadas en {OUT_PATH}\n")
+
+    print("Otsu vs KMeans (deberian coincidir casi siempre en datos bimodales):")
+    coinciden = (metricas["diferencia_area_otsu_kmeans"] == 0).sum()
+    print(f"  Mascaras identicas en {coinciden}/{len(metricas)} registros ({coinciden / len(metricas):.0%})")
+    print(f"  Diferencia de area promedio cuando no coinciden: "
+          f"{metricas.loc[metricas['diferencia_area_otsu_kmeans'] > 0, 'diferencia_area_otsu_kmeans'].mean():.1f}px")
+
+    print("\nComponentes conexas vs DBSCAN (numero de blobs/clusters detectados):")
+    mismo_conteo = (metricas["n_blobs_otsu"] == metricas["n_clusters_dbscan"]).sum()
+    print(f"  Mismo numero de blobs en {mismo_conteo}/{len(metricas)} registros ({mismo_conteo / len(metricas):.0%})")
+
+    print("\nDBSCAN -- registros donde marco ruido (pixeles sueltos descartados):")
+    con_ruido = metricas[metricas["n_ruido_dbscan"] > 0]
+    print(f"  {len(con_ruido)}/{len(metricas)} registros con al menos 1px de ruido")
+    if not con_ruido.empty:
+        print(f"  Promedio de ruido quitado en esos casos: {con_ruido['n_ruido_dbscan'].mean():.1f}px")
+
+
+if __name__ == "__main__":
+    main()
