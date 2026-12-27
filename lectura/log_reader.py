@@ -1,12 +1,19 @@
-"""Parser de los archivos LOG*.txt generados por la camara termica.
+"""Parser de los archivos LOG*.txt generados por la camara termica + sensor LiDAR.
 
 Cada linea de un LOGxx.txt representa un frame con 4 campos separados por ';':
   1. id de frame (entero)
   2. cabecera del protocolo (bytes en hex, largo variable segun el frame)
-  3. metadata auxiliar sin identificar (valores en hex, 64 por frame)
+  3. 64 distancias LiDAR en milimetros (decimal, grilla 8x8)
   4. 768 valores de temperatura en grados Celsius (grilla 32x24)
 
 768 = 32*24, resolucion propia de un sensor termico tipo MLX90640.
+64 = 8*8, resolucion propia de un sensor LiDAR ToF multizona tipo VL53L5CX. Se confirmo
+viendo que las distancias bajas (objeto cercano) caen en la misma zona donde la imagen
+termica muestra una persona, y que el resto de las celdas lee un valor "sin objetivo"
+de ~8000-9300mm (fuera del rango util del sensor, no ruido real).
+
+Nota: el campo 3 originalmente se parseaba como hex (igual que la cabecera) por error;
+son milimetros en decimal.
 """
 from __future__ import annotations
 
@@ -21,6 +28,10 @@ FRAME_WIDTH = 32
 FRAME_HEIGHT = 24
 FRAME_PIXELS = FRAME_WIDTH * FRAME_HEIGHT  # 768
 
+LIDAR_WIDTH = 8
+LIDAR_HEIGHT = 8
+LIDAR_ZONES = LIDAR_WIDTH * LIDAR_HEIGHT  # 64
+
 LOG_FILENAME_RE = re.compile(r"LOG(\d+)\.txt$", re.IGNORECASE)
 
 
@@ -28,8 +39,8 @@ LOG_FILENAME_RE = re.compile(r"LOG(\d+)\.txt$", re.IGNORECASE)
 class Frame:
     frame_id: int
     header: list[int]
-    raw_metadata: list[int]
     temperatures: np.ndarray  # shape (FRAME_HEIGHT, FRAME_WIDTH), en grados C
+    lidar_mm: np.ndarray  # shape (LIDAR_HEIGHT, LIDAR_WIDTH), en milimetros
 
     @property
     def mean_temp(self) -> float:
@@ -51,7 +62,13 @@ def _parse_line(line: str, source: str, line_no: int) -> Frame:
 
     frame_id = int(fields[0].strip())
     header = [int(tok, 16) for tok in fields[1].split()]
-    raw_metadata = [int(tok, 16) for tok in fields[2].split()]
+
+    lidar_tokens = fields[2].split()
+    if len(lidar_tokens) != LIDAR_ZONES:
+        raise ValueError(
+            f"{source}:{line_no}: se esperaban {LIDAR_ZONES} distancias LiDAR, hay {len(lidar_tokens)}"
+        )
+    lidar_mm = np.array(lidar_tokens, dtype=np.float32).reshape(LIDAR_HEIGHT, LIDAR_WIDTH)
 
     temp_tokens = fields[3].split()
     if len(temp_tokens) != FRAME_PIXELS:
@@ -60,7 +77,7 @@ def _parse_line(line: str, source: str, line_no: int) -> Frame:
         )
     temperatures = np.array(temp_tokens, dtype=np.float32).reshape(FRAME_HEIGHT, FRAME_WIDTH)
 
-    return Frame(frame_id=frame_id, header=header, raw_metadata=raw_metadata, temperatures=temperatures)
+    return Frame(frame_id=frame_id, header=header, temperatures=temperatures, lidar_mm=lidar_mm)
 
 
 def read_log_file(path: str | Path) -> list[Frame]:
