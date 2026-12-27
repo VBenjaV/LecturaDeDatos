@@ -1,8 +1,11 @@
 """Segmentacion / deteccion de blobs sobre las imagenes ya normalizadas (uint8, 0-255).
 
-Compara 4 enfoques, de mas simple a mas sofisticado:
+Compara 6 enfoques, de mas simple a mas sofisticado:
+  - Threshold fijo: un corte manual, igual para todas las escenas (ver mas abajo por que
+    no alcanza con esto solo).
   - Otsu: umbral automatico por escena (no hay que elegir un corte fijo a mano --
-    importante aca porque la temperatura/distancia de fondo cambia entre LOGs).
+    importante aca porque la temperatura/distancia de fondo cambia entre LOGs: en este
+    dataset el umbral optimo de Otsu va de 83 a 143 segun la escena, std=11).
   - Componentes conexas: sobre la mascara de Otsu, separa blobs y da area/centroide/
     bbox de cada uno (clasico en vision por computadora, sin dependencias nuevas).
   - KMeans: agrupa los pixeles por intensidad en K grupos -- util cuando el corte
@@ -10,6 +13,9 @@ Compara 4 enfoques, de mas simple a mas sofisticado:
   - DBSCAN: agrupa por posicion (y, x) -- no por intensidad -- los pixeles candidatos
     que ya pasaron el umbral de Otsu. Separa blobs cercanos/superpuestos y descarta
     pixeles sueltos de ruido como "outliers" (etiqueta -1) en vez de forzarlos a un grupo.
+  - Watershed: al reves que DBSCAN -- en vez de fusionar blobs cercanos, separa un blob
+    que en realidad son dos objetos pegados, usando la transformada de distancia para
+    proponer un "centro" por objeto y dejando que cada uno crezca hasta el borde real.
 """
 from __future__ import annotations
 
@@ -18,6 +24,21 @@ from dataclasses import dataclass
 import cv2
 import numpy as np
 from sklearn.cluster import DBSCAN, KMeans
+
+# media del umbral que elige Otsu sobre las 137 escenas del dataset (ver Hito 5) --
+# representa "lo que alguien elegiria a mano" mirando unas pocas imagenes de ejemplo.
+UMBRAL_FIJO_DEFAULT = 116
+
+
+def segmentar_threshold_fijo(gray: np.ndarray, umbral: int = UMBRAL_FIJO_DEFAULT) -> np.ndarray:
+    """Mascara binaria (0/255) con un corte fijo, igual para todas las escenas.
+
+    A diferencia de Otsu, no se adapta a la temperatura/distancia de fondo de cada
+    escena en particular -- el mismo corte puede quedar perfecto en una escena y fallar
+    completamente en otra donde el fondo esta mas caliente o mas frio.
+    """
+    _, mascara = cv2.threshold(gray, umbral, 255, cv2.THRESH_BINARY)
+    return mascara
 
 
 def segmentar_otsu(gray: np.ndarray) -> np.ndarray:
@@ -81,3 +102,34 @@ def segmentar_dbscan(
         return coords, np.array([], dtype=int)
     etiquetas = DBSCAN(eps=eps, min_samples=min_samples).fit_predict(coords)
     return coords, etiquetas
+
+
+def segmentar_watershed(gray: np.ndarray, mascara: np.ndarray) -> np.ndarray:
+    """Separa los blobs de una mascara binaria con watershed, para el caso en que dos
+    objetos pegados deberian quedar como blobs distintos (lo opuesto a lo que hace
+    DBSCAN, que en esos casos tiende a fusionarlos en un solo cluster -- ver Hito 5).
+
+    Devuelve una imagen de etiquetas (int32) del mismo shape que gray: 1 = fondo,
+    2.. = cada blob separado, -1 = borde entre blobs (convencion de cv2.watershed).
+    """
+    distancia = cv2.distanceTransform(mascara, cv2.DIST_L2, 5)
+    if distancia.max() <= 0:
+        return np.ones(gray.shape, dtype=np.int32)
+
+    _, semillas = cv2.threshold(distancia, 0.5 * distancia.max(), 255, cv2.THRESH_BINARY)
+    semillas = semillas.astype(np.uint8)
+
+    _, marcadores = cv2.connectedComponents(semillas)
+    marcadores = marcadores + 1  # watershed reserva la etiqueta 0 para "region desconocida"
+
+    # "desconocido" = desde las semillas hasta el borde dilatado de la mascara -- es la
+    # region que watershed tiene que resolver haciendo crecer cada semilla (si restamos
+    # la mascara en vez de las semillas, el interior del blob que no es semilla queda mal
+    # etiquetado como fondo y watershed no llega a separar nada).
+    fondo_seguro = cv2.dilate(mascara, np.ones((3, 3), np.uint8), iterations=1)
+    desconocido = cv2.subtract(fondo_seguro, semillas)
+    marcadores[desconocido == 255] = 0
+
+    gray_bgr = cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR)
+    cv2.watershed(gray_bgr, marcadores)
+    return marcadores
