@@ -1,15 +1,20 @@
 """Segmentacion / deteccion de blobs sobre las imagenes ya normalizadas (uint8, 0-255).
 
-Compara 6 enfoques, de mas simple a mas sofisticado:
+Compara 8 enfoques, de mas simple a mas sofisticado:
   - Threshold fijo: un corte manual, igual para todas las escenas (ver mas abajo por que
     no alcanza con esto solo).
   - Otsu: umbral automatico por escena (no hay que elegir un corte fijo a mano --
     importante aca porque la temperatura/distancia de fondo cambia entre LOGs: en este
     dataset el umbral optimo de Otsu va de 83 a 143 segun la escena, std=11).
+  - Threshold adaptativo: como Otsu pero el corte se recalcula por vecindario local en
+    vez de uno solo global por imagen -- relevante si hay gradientes de fondo dentro de
+    una misma escena (ac'a el fondo es bastante uniforme, asi que no debería aportar mucho).
   - Componentes conexas: sobre la mascara de Otsu, separa blobs y da area/centroide/
     bbox de cada uno (clasico en vision por computadora, sin dependencias nuevas).
   - KMeans: agrupa los pixeles por intensidad en K grupos -- util cuando el corte
     optimo no es un escalon simple (ej. fondo + silla + persona en varios niveles).
+  - GMM: version "blanda" de KMeans (en vez de asignar cada pixel a un cluster duro,
+    modela cada grupo como una gaussiana y asigna por probabilidad).
   - DBSCAN: agrupa por posicion (y, x) -- no por intensidad -- los pixeles candidatos
     que ya pasaron el umbral de Otsu. Separa blobs cercanos/superpuestos y descarta
     pixeles sueltos de ruido como "outliers" (etiqueta -1) en vez de forzarlos a un grupo.
@@ -24,6 +29,10 @@ from dataclasses import dataclass
 import cv2
 import numpy as np
 from sklearn.cluster import DBSCAN, KMeans
+from sklearn.mixture import GaussianMixture
+
+ADAPTATIVO_BLOCK_SIZE_DEFAULT = 9
+ADAPTATIVO_C_DEFAULT = -4
 
 # media del umbral que elige Otsu sobre las 137 escenas del dataset (ver Hito 5) --
 # representa "lo que alguien elegiria a mano" mirando unas pocas imagenes de ejemplo.
@@ -45,6 +54,18 @@ def segmentar_otsu(gray: np.ndarray) -> np.ndarray:
     """Mascara binaria (0/255) usando el umbral automatico de Otsu."""
     _, mascara = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
     return mascara
+
+
+def segmentar_threshold_adaptativo(
+    gray: np.ndarray,
+    block_size: int = ADAPTATIVO_BLOCK_SIZE_DEFAULT,
+    c: int = ADAPTATIVO_C_DEFAULT,
+) -> np.ndarray:
+    """Mascara binaria (0/255) con un corte que se recalcula por vecindario local
+    (media gaussiana de cada bloque de block_size x block_size, menos c)."""
+    return cv2.adaptiveThreshold(
+        gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, block_size, c
+    )
 
 
 @dataclass
@@ -81,6 +102,19 @@ def segmentar_kmeans(gray: np.ndarray, k: int = 2, random_state: int = 0) -> np.
     """
     pixeles = gray.reshape(-1, 1).astype(np.float32)
     etiquetas = KMeans(n_clusters=k, n_init=10, random_state=random_state).fit_predict(pixeles)
+    etiquetas = etiquetas.reshape(gray.shape)
+
+    medias = [gray[etiquetas == i].mean() if np.any(etiquetas == i) else -1.0 for i in range(k)]
+    cluster_frente = int(np.argmax(medias))
+    return np.where(etiquetas == cluster_frente, 255, 0).astype(np.uint8)
+
+
+def segmentar_gmm(gray: np.ndarray, k: int = 2, random_state: int = 0) -> np.ndarray:
+    """Igual que segmentar_kmeans pero con un Gaussian Mixture Model: cada cluster se
+    modela como una gaussiana y el pixel se asigna al componente mas probable, en vez
+    de al centroide mas cercano (asignacion "blanda" en lugar de "dura")."""
+    pixeles = gray.reshape(-1, 1).astype(np.float32)
+    etiquetas = GaussianMixture(n_components=k, random_state=random_state).fit_predict(pixeles)
     etiquetas = etiquetas.reshape(gray.shape)
 
     medias = [gray[etiquetas == i].mean() if np.any(etiquetas == i) else -1.0 for i in range(k)]
