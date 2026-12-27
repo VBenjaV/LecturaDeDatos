@@ -1,7 +1,8 @@
-"""Formacion de imagenes a partir de las grillas de temperatura (24x32) de la camara termica.
+"""Formacion de imagenes a partir de las grillas crudas del sensor termico (24x32) y
+del sensor LiDAR (8x8).
 
-La grilla cruda es muy chica para mirarla directo, asi que cada imagen se arma en 3 pasos:
-  1. normalizar la temperatura a 0-255 (uint8), recortando percentiles extremos
+Ambas grillas son muy chicas para mirarlas directo, asi que cada imagen se arma en 3 pasos:
+  1. normalizar el valor fisico (temperatura o distancia) a 0-255 (uint8), recortando percentiles extremos
   2. reescalar (upscale) con interpolacion cubica para que se vea nitida
   3. aplicar un mapa de color tipo "termico" para la version de presentacion
 """
@@ -14,6 +15,7 @@ from .log_reader import Frame
 
 DEFAULT_COLORMAP = cv2.COLORMAP_INFERNO
 DEFAULT_UPSCALE = 10
+DEFAULT_LIDAR_UPSCALE = 30
 DEFAULT_CLIP_PERCENTILES = (1, 99)
 
 
@@ -77,8 +79,41 @@ def colorize_small_gray(
     return gray, color
 
 
+def lidar_to_image(
+    distancias_mm: np.ndarray,
+    upscale: int = DEFAULT_LIDAR_UPSCALE,
+    colormap: int | None = DEFAULT_COLORMAP,
+    dmin: float | None = None,
+    dmax: float | None = None,
+    clip_percentiles: tuple[float, float] = DEFAULT_CLIP_PERCENTILES,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Convierte una grilla LiDAR (distancias en mm, 8x8) en (imagen_gris, imagen_color).
+
+    La escala se invierte respecto a normalize_to_uint8: la distancia minima (objeto mas
+    cercano) mapea a 255 (brillante) y la maxima (zona "sin objetivo", tipicamente
+    8000-9300mm en este sensor) mapea a 0 (oscuro) -- asi el sujeto queda visualmente
+    "caliente" igual que en la imagen termica, en vez de al reves.
+    """
+    if dmin is None or dmax is None:
+        lo, hi = np.percentile(distancias_mm, clip_percentiles)
+        dmin = lo if dmin is None else dmin
+        dmax = hi if dmax is None else dmax
+
+    if dmax <= dmin:
+        dmax = dmin + 1.0
+
+    clipped = np.clip(distancias_mm, dmin, dmax)
+    scaled = (dmax - clipped) / (dmax - dmin) * 255.0
+    gray_small = scaled.astype(np.uint8)
+    return colorize_small_gray(gray_small, upscale=upscale, colormap=colormap)
+
+
 def frame_to_image(frame: Frame, **kwargs) -> tuple[np.ndarray, np.ndarray]:
     return temperature_to_image(frame.temperatures, **kwargs)
+
+
+def frame_to_lidar_image(frame: Frame, **kwargs) -> tuple[np.ndarray, np.ndarray]:
+    return lidar_to_image(frame.lidar_mm, **kwargs)
 
 
 def pick_representative_frame(frames: list[Frame]) -> Frame:
