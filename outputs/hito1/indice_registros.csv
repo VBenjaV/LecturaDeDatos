@@ -1,0 +1,149 @@
+﻿registro,descripcion,nombre_archivo,log_number,notas,sospechoso,archivo_log,disponible,n_frames
+1,Mirko de pie en posición1,Sin nada 1,6.0,,False,LOG6.txt,True,22.0
+2,Mirko de pie en posición1,Sin nada 2,7.0,,False,LOG7.txt,True,28.0
+3,Mirko de pie en posición1,Sin nada 3,8.0,,False,LOG8.txt,True,12.0
+4,Mirko de pie en posición1,Sin nada 4,9.0,,False,LOG9.txt,True,13.0
+5,Mirko de pie en posición1,Sin nada 5,10.0,,False,LOG10.txt,True,10.0
+6,silla cuadrante 1 mirko cuadrante 9,Silla sola cuadrante 1,12.0,,False,LOG12.txt,True,15.0
+7,silla cuadrante 2 mirko cuadrante 9,Silla sola cuadrante 2,13.0,,False,LOG13.txt,True,11.0
+8,silla cuadrante 3 mirko cuadrante 1,Silla sola cuadrante 3,14.0,,False,LOG14.txt,True,13.0
+9,silla cuadrante 4 mirko cuadrante 1,Silla sola cuadrante 4,15.0,,False,LOG15.txt,True,7.0
+10,silla cuadrante 5 (centro) mirko cuadrante 1,Silla sola centro,16.0,,False,LOG16.txt,True,9.0
+11,Mirko de pie posición 1,Mirko de pie 1,17.0,* no se cerró y se volvió a guardar,False,LOG17.txt,True,10.0
+12,Mirko de pie posición 2,Mirko de pie 2,18.0,,False,LOG18.txt,True,26.0
+13,Mirko de pie posición 3,Mirko de pie 3,19.0,,False,LOG19.txt,True,15.0
+14,Mirko de pie posición 4,Mirko de pie 4,20.0,,False,LOG20.txt,True,8.0
+15,Mirko de pie posición 5,Mirko de pie 5,21.0,,False,LOG21.txt,True,11.0
+16,Mirko de pie posición 6,Mirko de pie 6,22.0,,False,LOG22.txt,True,11.0
+17,Mirko de pie posición 7,Mirko de pie 7,23.0,,False,LOG23.txt,True,12.0
+18,Mirko de pie posición 8,Mirko de pie 8,24.0,,False,LOG24.txt,True,1.0
+19,Mirko de pie posición 9,Mirko de pie 9,25.0,,False,LOG25.txt,True,11.0
+20,Mirko de pie posición 10,Mirko de pie 10,26.0,,False,LOG26.txt,True,11.0
+21,Mirko de pie posición 11,Mirko de pie 11,27.0,,False,LOG27.txt,True,16.0
+22,Mirko de pie posición 12,Mirko de pie 12,28.0,,False,LOG28.txt,True,16.0
+23,Diego de pie posición 1,Diego de pie 1,30.0,29 ain video,False,LOG30.txt,True,12.0
+24,Diego de pie posición 2,Diego de pie 2,31.0,,False,LOG31.txt,True,5.0
+25,Diego de pie posición 3,Diego de pie 3,32.0,,False,LOG32.txt,True,11.0
+26,Diego de pie posición 4,Diego de pie 4,33.0,,False,LOG33.txt,True,10.0
+27,Diego de pie posición 5,Diego de pie 5,33.0,,False,LOG33.txt,True,10.0
+28,Diego de pie posición 6,Diego de pie 6,34.0,,False,LOG34.txt,True,17.0
+29,Diego de pie posición 7,Diego de pie 7,35.0,,False,LOG35.txt,True,13.0
+30,Diego de pie posición 8,Diego de pie 8,36.0,,False,LOG36.txt,True,10.0
+31,Diego de pie posición 9,Diego de pie 9,37.0,,False,LOG37.txt,True,14.0
+32,Diego de pie posición 10,Diego de pie 10,38.0,,False,LOG38.txt,True,8.0
+33,Diego de pie posición 11,Diego de pie 11,39.0,,False,LOG39.txt,True,9.0
+34,Diego de pie posición 12,Diego de pie 12,40.0,,False,LOG40.txt,True,22.0
+35,Javier de pie posición 1,Javier de pie 1,42.0,,False,LOG42.txt,True,17.0
+36,Javier de pie posición 2,Javier de pie 2,43.0,,False,LOG43.txt,True,13.0
+37,Javier de pie posición 3,Javier de pie 3,44.0,,False,LOG44.txt,True,6.0
+38,Javier de pie posición 4,Javier de pie 4,45.0,,False,LOG45.txt,True,10.0
+39,Javier de pie posición 5,Javier de pie 5,46.0,,False,LOG46.txt,True,13.0
+40,Javier de pie posición 6,Javier de pie 6,47.0,,False,LOG47.txt,True,6.0
+41,Javier de pie posición 7,Javier de pie 7,48.0,,False,LOG48.txt,True,9.0
+42,Javier de pie posición 8,Javier de pie 8,49.0,,False,LOG49.txt,True,14.0
+43,Javier de pie posición 9,Javier de pie 9,50.0,,False,LOG50.txt,True,10.0
+44,Javier de pie posición 10,Javier de pie 10,51.0,,False,LOG51.txt,True,12.0
+45,Javier de pie posición 11,Javier de pie 11,52.0,,False,LOG52.txt,True,10.0
+46,Javier de pie posición 12,Javier de pie 12,53.0,,False,LOG53.txt,True,12.0
+47,Mirko sentado posición 1,Mirko sentado 1,54.0,,False,LOG54.txt,True,7.0
+48,Mirko sentado posición 2,Mirko sentado 2,55.0,,False,LOG55.txt,True,8.0
+49,Mirko sentado posición 3,Mirko sentado 3,56.0,,False,LOG56.txt,True,14.0
+50,Mirko sentado posición 4,Mirko sentado 4,57.0,,False,LOG57.txt,True,8.0
+51,Mirko sentado posición centro,Mirko sentado centro,58.0,,False,LOG58.txt,True,11.0
+52,Diego sentado posición 1,Diego sentado 1,59.0,,False,LOG59.txt,True,11.0
+53,Diego sentado posición 2,Diego sentado 2,60.0,,False,LOG60.txt,True,10.0
+54,Diego sentado posición 3,Diego sentado 3,61.0,,False,LOG61.txt,True,14.0
+55,Diego sentado posición 4,Diego sentado 4,62.0,,False,LOG62.txt,True,11.0
+56,Diego sentado posición centrado,Diego sentado centro,63.0,,False,LOG63.txt,True,11.0
+57,Javier sentado posición 1,Javier sentado 1,64.0,,False,LOG64.txt,True,15.0
+58,Javier sentado posición 2,Javier sentado 2,65.0,,False,LOG65.txt,True,10.0
+59,Javier sentado posición 3,Javier sentado 3,66.0,,False,LOG66.txt,True,18.0
+60,Javier sentado posición 4,Javier sentado 4,67.0,,False,LOG67.txt,True,9.0
+61,Javier sentado centro,Javier sentado centro,68.0,,False,LOG68.txt,True,12.0
+62,M1D2,Dos personas estáticas 1a,69.0,,False,LOG69.txt,True,10.0
+63,M1D4,Dos personas estáticas 2a,70.0,,False,LOG70.txt,True,17.0
+64,M1D3,Dos personas estáticas 3a,71.0,,False,LOG71.txt,True,12.0
+65,M1D5,Dos personas estáticas 4a,72.0,,False,LOG72.txt,True,14.0
+66,J1D2,Dos personas estáticas 1b,73.0,,False,LOG73.txt,True,13.0
+67,J1D4,Dos personas estáticas 2b,74.0,,False,LOG74.txt,True,8.0
+68,J1D3,Dos personas estáticas 3b,75.0,,False,LOG75.txt,True,25.0
+69,J1D5,Dos personas estáticas 4b,76.0,,False,LOG76.txt,True,19.0
+70,Mirko de pie a sentado 1,Mirko de pie a sentado 1,77.0,,False,LOG77.txt,True,16.0
+71,Mirko de pie a sentado 1,Mirko de pie a sentado 2,78.0,,False,LOG78.txt,True,11.0
+72,Mirko de pie a sentado 2,Mirko de pie a sentado 3,79.0,,False,LOG79.txt,True,14.0
+73,Mirko de pie a sentado 2,Mirko de pie a sentado 4,80.0,,False,LOG80.txt,True,9.0
+74,Mirko de pie a sentado 3,Mirko de pie a sentado 5,81.0,,False,LOG81.txt,True,11.0
+75,Mirko de pie a sentado 3,Mirko de pie a sentado 6,82.0,,False,LOG82.txt,True,10.0
+76,Mirko de pie a sentado 4,Mirko de pie a sentado 7,83.0,,False,LOG83.txt,True,15.0
+77,Mirko de pie a sentado 4,Mirko de pie a sentado 8,85.0,lock 84 mal,True,LOG85.txt,True,13.0
+78,Javier de pie a sentado 1,Javier de pie a sentado 1,86.0,,False,LOG86.txt,True,12.0
+79,Javier de pie a sentado 1,Javier de pie a sentado 2,88.0,Lock87,False,LOG88.txt,True,13.0
+80,Javier de pie a sentado 2,Javier de pie a sentado 3,89.0,,False,LOG89.txt,True,12.0
+81,Javier de pie a sentado 2,Javier de pie a sentado 4,90.0,,False,LOG90.txt,True,8.0
+82,Javier de pie a sentado 3,Javier de pie a sentado 5,91.0,,False,LOG91.txt,True,13.0
+83,Javier de pie a sentado 3,Javier de pie a sentado 6,92.0,,False,LOG92.txt,True,8.0
+84,Javier de pie a sentado 4,Javier de pie a sentado 7,93.0,,False,LOG93.txt,True,14.0
+85,Javier de pie a sentado 4,Javier de pie a sentado 8,94.0,,False,LOG94.txt,True,15.0
+86,Diego de pie a sentado 1,Diego de pie a sentado 1,95.0,,False,LOG95.txt,True,10.0
+87,Diego de pie a sentado 1,Diego de pie a sentado 2,96.0,,False,LOG96.txt,True,11.0
+88,Diego de pie a sentado 2,Diego de pie a sentado 3,97.0,,False,LOG97.txt,True,12.0
+89,Diego de pie a sentado 2,Diego de pie a sentado 4,98.0,,False,LOG98.txt,True,12.0
+90,Diego de pie a sentado 3,Diego de pie a sentado 5,99.0,,False,LOG99.txt,True,16.0
+91,Diego de pie a sentado 3,Diego de pie a sentado 6,100.0,,False,LOG100.txt,True,13.0
+92,Diego de pie a sentado 4,Diego de pie a sentado 7,101.0,,False,LOG101.txt,True,16.0
+93,Diego de pie a sentado 4,Diego de pie a sentado 8,102.0,,False,LOG102.txt,True,13.0
+94,Mirko de pie a prono de 1 a 2,Mirko prono 1,103.0,,False,LOG103.txt,True,13.0
+95,Mirko de pie a prono de 1 a 2,Mirko prono 2,104.0,,False,LOG104.txt,True,12.0
+96,Mirko de pie a prono de 2 a 4,Mirko prono 3,105.0,,False,LOG105.txt,True,11.0
+97,Mirko de pie a prono de 2 a 4,Mirko prono 4,106.0,,False,LOG106.txt,True,11.0
+98,Mirko de pie a prono de 4 a 3,Mirko prono 5,107.0,,False,LOG107.txt,True,13.0
+99,Mirko de pie a prono de 4 a 3,Mirko prono 6,108.0,,False,LOG108.txt,True,12.0
+100,Mirko de pie a prono de 3 a 1,Mirko prono 7,109.0,,False,LOG109.txt,True,12.0
+101,Mirko de pie a prono de 3 a 1,Mirko prono 8,110.0,,False,LOG110.txt,True,10.0
+102,Diego de pie a prono de 1 a 2,Diego prono 1,111.0,,False,LOG111.txt,True,13.0
+103,Diego de pie a prono de 1 a 2,Diego prono 2,112.0,,False,LOG112.txt,True,14.0
+104,Diego de pie a prono de 2 a 4,Diego prono 3,113.0,,False,LOG113.txt,True,6.0
+105,Diego de pie a prono de 2 a 4,Diego prono 4,114.0,,False,LOG114.txt,True,14.0
+106,Diego de pie a prono de 4 a 3,Diego prono 5,115.0,,False,LOG115.txt,True,5.0
+107,Diego de pie a prono de 4 a 3,Diego prono 6,116.0,,False,LOG116.txt,True,19.0
+108,Diego de pie a prono de 3 a 1,Diego prono 7,117.0,,False,LOG117.txt,True,17.0
+109,Diego de pie a prono de 3 a 1,Diego prono 8,118.0,,False,LOG118.txt,True,17.0
+110,Javier de pie a prono de 1 a 2,Javier prono 1,119.0,,False,LOG119.txt,True,13.0
+111,Javier de pie a prono de 1 a 2,Javier prono 2,120.0,,False,LOG120.txt,True,8.0
+112,Javier de pie a prono de 2 a 4,Javier prono 3,121.0,,False,LOG121.txt,True,12.0
+113,Javier de pie a prono de 2 a 4,Javier prono 4,122.0,,False,LOG122.txt,True,9.0
+114,Javier de pie a prono de 4 a 3,Javier prono 5,123.0,,False,LOG123.txt,True,13.0
+115,Javier de pie a prono de 4 a 3,Javier prono 6,124.0,,False,LOG124.txt,True,13.0
+116,Javier de pie a prono de 3 a 1,Javier prono 7,125.0,,False,LOG125.txt,True,10.0
+117,Javier de pie a prono de 3 a 1,Javier prono 8,126.0,,False,LOG126.txt,True,16.0
+118,Mirko vuelta entra 4 sale 1,Mirko caminata 1,129.0,lock129 bien | se elimina el 127 y 128,True,LOG129.txt,True,19.0
+119,Mirko vuelta entra 4 sale 1,Mirko caminata 2,130.0,,False,LOG130.txt,True,10.0
+120,Mirko vuelta entra 4 sale 1,Mirko caminata 3,131.0,,False,LOG131.txt,True,17.0
+121,Mirko vuelta entra 4 sale 1,Mirko caminata 4,132.0,,False,LOG132.txt,True,15.0
+122,Diego vuelta entra 4 sale 1,Diego caminata 1,133.0,,False,LOG133.txt,True,13.0
+123,Diego vuelta entra 4 sale 1,Diego caminata 2,134.0,,False,LOG134.txt,True,17.0
+124,Diego vuelta entra 4 sale 1,Diego caminata 3,137.0,"135,136 Mal",True,LOG137.txt,True,18.0
+125,Diego vuelta entra 4 sale 1,Diego caminata 4,138.0,,False,LOG138.txt,True,19.0
+126,Javier vuelta entra 4 sale 1,Javier caminata 1,139.0,,False,LOG139.txt,True,15.0
+127,Javier vuelta entra 4 sale 1,Javier caminata 2,140.0,,False,LOG140.txt,True,12.0
+128,Javier vuelta entra 4 sale 1,Javier caminata 3,141.0,,False,LOG141.txt,True,14.0
+129,Javier vuelta entra 4 sale 1,Javier caminata 4,142.0,,False,LOG142.txt,True,14.0
+130,Persona y persona Estática- dinámica 1,Persona estatica-dinámica 1,143.0,,False,LOG143.txt,True,15.0
+131,Persona y persona Estática- dinámica 2,Persona estatica-dinámica 2,144.0,,False,LOG144.txt,True,12.0
+132,Persona y persona Estática- dinámica 3,Persona estatica-dinámica 3,145.0,,False,LOG145.txt,True,14.0
+133,Persona y persona Estática- dinámica 4,Persona estatica-dinámica 4,146.0,,False,LOG146.txt,True,15.0
+134,Persona y persona Estática- dinámica 5,Persona estatica-dinámica 5,147.0,,False,LOG147.txt,True,24.0
+135,Persona y persona Estática- dinámica 6,Persona estatica-dinámica 6,148.0,,False,LOG148.txt,True,17.0
+136,Lila y Diego caminando,,149.0,,False,LOG149.txt,True,40.0
+137,Lila quieta y diego caminando,,150.0,,False,LOG150.txt,True,20.0
+138,,,,,False,,False,
+139,Mascota 1,Mascota 1,,,False,,False,
+140,Mascota 2,Mascota 2,,,False,,False,
+141,Mascota 3,Mascota 3,,,False,,False,
+142,Mascota 4,Mascota 4,,,False,,False,
+143,Persona y mascota 1,Diego y mascota 1,,,False,,False,
+144,Persona y mascota 2,Diego y mascota 2,,,False,,False,
+145,Persona y mascota 3,Diego y mascota 3,,,False,,False,
+146,Persona y mascota 4,Diego y mascota 4,,,False,,False,
+147,,,,,False,,False,
+148,,,,,False,,False,
