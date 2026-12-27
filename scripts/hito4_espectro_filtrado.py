@@ -78,7 +78,7 @@ def main() -> None:
         axes[row, 0].set_title(f"{etiqueta} (registro {int(fila['registro'])})\noriginal", fontsize=9)
         axes[row, 0].axis("off")
 
-        axes[row, 1].imshow(normalizar_espectro(esp_original), cmap="viridis")
+        axes[row, 1].imshow(normalizar_espectro(esp_original), cmap="inferno")
         axes[row, 1].scatter([cx + fx], [cy + fy], s=60, facecolors="none", edgecolors="red")
         axes[row, 1].set_title(f"espectro original\nmagnitud pico = {mag_antes:.1f}", fontsize=9)
         axes[row, 1].axis("off")
@@ -87,7 +87,7 @@ def main() -> None:
         axes[row, 2].set_title("filtrada (gaussiano)", fontsize=9)
         axes[row, 2].axis("off")
 
-        axes[row, 3].imshow(normalizar_espectro(esp_filtrada), cmap="viridis")
+        axes[row, 3].imshow(normalizar_espectro(esp_filtrada), cmap="inferno")
         axes[row, 3].scatter([cx + fx], [cy + fy], s=60, facecolors="none", edgecolors="red")
         axes[row, 3].set_title(f"espectro filtrado\nmagnitud pico = {mag_despues:.1f} (-{reduccion_pct:.0f}%)", fontsize=9)
         axes[row, 3].axis("off")

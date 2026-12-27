@@ -2,9 +2,12 @@
 
 Misma idea que hito4_espectros_termicos.py pero sobre la grilla LiDAR (8x8, ver Hito 1/2).
 
-Nota: la resolucion nativa del LiDAR es muy chica (8x8), asi que el espectro resultante
-tiene muy pocos bins de frecuencia -- sirve para mostrar la tecnica aplicada al LiDAR,
-no para un analisis de frecuencia fino como el que se puede hacer con la termica (32x24).
+Nota importante: a diferencia de la termica (donde el pico dominante se verifico que
+corresponde al ruido de patron fijo del sensor, ver Hito 3), ac'a NO se marca un "pico
+dominante" como si fuera un hallazgo -- en una grilla de solo 8x8 con manchas no
+periodicas, el bin de mayor energia (fuera de DC) suele ser spectral leakage de los
+bordes abruptos de una imagen tan chica, no una estructura real. Esta figura sirve para
+mostrar la tecnica (FFT2D) aplicada al LiDAR, no para extraer una frecuencia caracteristica.
 
 Uso:
     py scripts/hito4_espectros_lidar.py
@@ -21,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from lectura.dataset import build_index  # noqa: E402
-from lectura.fourier import espectro_magnitud, frecuencia_dominante, normalizar_espectro  # noqa: E402
+from lectura.fourier import espectro_magnitud, normalizar_espectro  # noqa: E402
 from lectura.imagenes import colorize_small_gray, normalize_lidar_to_uint8, pick_representative_frame  # noqa: E402
 from lectura.log_reader import read_log_file  # noqa: E402
 
@@ -67,13 +70,9 @@ def main() -> None:
 
         esp = espectro_magnitud(gray_small)
         esp_norm = normalizar_espectro(esp)
-        fy, fx = frecuencia_dominante(esp)
-        h, w = gray_small.shape
-        cy, cx = h // 2, w // 2
 
-        axes[row, 1].imshow(esp_norm, cmap="viridis")
-        axes[row, 1].scatter([cx + fx], [cy + fy], s=60, facecolors="none", edgecolors="red")
-        axes[row, 1].set_title(f"Espectro FFT2D (log)\npico dominante en ({fy}, {fx})", fontsize=9)
+        axes[row, 1].imshow(esp_norm, cmap="inferno")
+        axes[row, 1].set_title("Espectro FFT2D (log)\n(8x8 -- sin picos interpretables, ver nota arriba)", fontsize=9)
         axes[row, 1].axis("off")
 
     fig.suptitle("Hito 4 - Espectros de Fourier sobre imagenes LiDAR", fontsize=12)

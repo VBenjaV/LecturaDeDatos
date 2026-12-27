@@ -73,7 +73,7 @@ def main() -> None:
         h, w = gray_small.shape
         cy, cx = h // 2, w // 2
 
-        axes[row, 1].imshow(esp_norm, cmap="viridis")
+        axes[row, 1].imshow(esp_norm, cmap="inferno")
         axes[row, 1].scatter([cx + fx], [cy + fy], s=60, facecolors="none", edgecolors="red")
         periodo = f"{w / abs(fx):.1f} col" if fx != 0 else f"{h / abs(fy):.1f} fil"
         axes[row, 1].set_title(f"Espectro FFT2D (log)\npico dominante ~ periodo {periodo}", fontsize=9)
