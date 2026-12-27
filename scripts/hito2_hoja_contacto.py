@@ -1,7 +1,8 @@
 """Hito 2 - Hoja de contacto.
 
 Arma una grilla con un ejemplo de cada tipo de escena (persona de pie, sentada,
-silla sola, dos personas, caminando, etc.) para usar directo en la presentacion.
+silla sola, dos personas, caminando, etc.), mostrando termica y LiDAR lado a lado
+para el mismo frame, lista para usar directo en la presentacion.
 
 Uso:
     py scripts/hito2_hoja_contacto.py
@@ -18,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from lectura.dataset import build_index  # noqa: E402
-from lectura.imagenes import frame_to_image, pick_representative_frame  # noqa: E402
+from lectura.imagenes import frame_to_image, frame_to_lidar_image, pick_representative_frame  # noqa: E402
 from lectura.log_reader import read_log_file  # noqa: E402
 
 DATA_DIR = ROOT / "data_extracted"
@@ -54,25 +55,25 @@ def main() -> None:
             seleccion.append((etiqueta, fila))
 
     n = len(seleccion)
-    cols = 4
-    rows = (n + cols - 1) // cols
-    fig, axes = plt.subplots(rows, cols, figsize=(4 * cols, 3.2 * rows))
-    axes = axes.flatten() if n > 1 else [axes]
+    fig, axes = plt.subplots(n, 2, figsize=(7.5, 3.2 * n), constrained_layout=True)
+    if n == 1:
+        axes = axes.reshape(1, -1)
 
-    for ax, (etiqueta, fila) in zip(axes, seleccion):
+    for row, (etiqueta, fila) in enumerate(seleccion):
         frames = read_log_file(DATA_DIR / fila["archivo_log"])
         frame = pick_representative_frame(frames)
-        _, color_bgr = frame_to_image(frame)
-        color_rgb = cv2.cvtColor(color_bgr, cv2.COLOR_BGR2RGB)
-        ax.imshow(color_rgb)
-        ax.set_title(f"{etiqueta}\n(registro {int(fila['registro'])})", fontsize=9)
-        ax.axis("off")
 
-    for ax in axes[len(seleccion):]:
-        ax.axis("off")
+        _, color_termica = frame_to_image(frame)
+        axes[row, 0].imshow(cv2.cvtColor(color_termica, cv2.COLOR_BGR2RGB))
+        axes[row, 0].set_title(f"{etiqueta} (registro {int(fila['registro'])})\ntermica", fontsize=9)
+        axes[row, 0].axis("off")
 
-    fig.suptitle("Hito 2 - Formacion de imagenes termicas (ejemplos por categoria)", fontsize=12)
-    fig.tight_layout()
+        _, color_lidar = frame_to_lidar_image(frame)
+        axes[row, 1].imshow(cv2.cvtColor(color_lidar, cv2.COLOR_BGR2RGB))
+        axes[row, 1].set_title("LiDAR", fontsize=9)
+        axes[row, 1].axis("off")
+
+    fig.suptitle("Hito 2 - Formacion de imagenes termicas + LiDAR (ejemplos por categoria)", fontsize=12)
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT_PATH, dpi=150)
     print(f"Hoja de contacto guardada en {OUT_PATH} ({len(seleccion)} categorias)")
