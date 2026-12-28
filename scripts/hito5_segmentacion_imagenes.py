@@ -1,10 +1,11 @@
 """Hito 5 - Imagenes de segmentacion por registro.
 
 Para cada registro disponible, genera una imagen combinada (original filtrada | threshold
-fijo | Otsu+conexas | KMeans | DBSCAN | watershed) y la guarda en outputs/hito5/imagenes/ --
-para poder revisar manualmente, registro por registro, como se comporta cada metodo
-(complementa la comparacion agregada de hito5_segmentacion_comparada.py, que solo muestra
-unas pocas escenas de muestra, y las metricas de hito5_metricas_segmentacion.py).
+fijo | Otsu+conexas | threshold adaptativo | KMeans | GMM | DBSCAN | watershed) y la
+guarda en outputs/hito5/imagenes/ -- para poder revisar manualmente, registro por
+registro, como se comporta cada metodo (complementa la comparacion agregada de
+hito5_segmentacion_comparada.py, que solo muestra unas pocas escenas de muestra, y las
+metricas de hito5_metricas_segmentacion.py).
 
 Uso:
     py scripts/hito5_segmentacion_imagenes.py
@@ -28,14 +29,16 @@ from lectura.log_reader import read_log_file  # noqa: E402
 from lectura.segmentacion import (  # noqa: E402
     componentes_conexas,
     segmentar_dbscan,
+    segmentar_gmm,
     segmentar_kmeans,
     segmentar_otsu,
+    segmentar_threshold_adaptativo,
     segmentar_threshold_fijo,
     segmentar_watershed,
 )
 
 DATA_DIR = ROOT / "data_extracted"
-XLSX_PATH = ROOT / "DescripcionPosiciones.xlsx"
+XLSX_PATH = ROOT / "docs" / "DescripcionPosiciones.xlsx"
 OUT_DIR = ROOT / "outputs" / "hito5" / "imagenes"
 
 UPSCALE = 10
@@ -115,7 +118,11 @@ def main() -> None:
             mascara_otsu = segmentar_otsu(gray)
             n_blobs = len(componentes_conexas(mascara_otsu))
 
+            mascara_adaptativo = segmentar_threshold_adaptativo(gray)
+
             mascara_kmeans = segmentar_kmeans(gray)
+
+            mascara_gmm = segmentar_gmm(gray)
 
             coords, etiquetas_db = segmentar_dbscan(mascara_otsu)
             n_clusters = len(set(etiquetas_db) - {-1})
@@ -127,7 +134,9 @@ def main() -> None:
                 _con_rotulo(color_original, "Original (filtrada)"),
                 _con_rotulo(_upscale_mascara(mascara_fijo), "Threshold fijo"),
                 _con_rotulo(_upscale_mascara(mascara_otsu), f"Otsu+conexas ({n_blobs} blobs)"),
+                _con_rotulo(_upscale_mascara(mascara_adaptativo), "Threshold adaptativo"),
                 _con_rotulo(_upscale_mascara(mascara_kmeans), "KMeans (k=2)"),
+                _con_rotulo(_upscale_mascara(mascara_gmm), "GMM (k=2)"),
                 _con_rotulo(_colorear_clusters(gray.shape, coords, etiquetas_db), f"DBSCAN ({n_clusters} clusters)"),
                 _con_rotulo(_colorear_watershed(marcadores_ws), f"Watershed ({n_blobs_ws} blobs)"),
             ]

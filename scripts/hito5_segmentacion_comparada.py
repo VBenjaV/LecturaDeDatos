@@ -1,10 +1,12 @@
 """Hito 5 - Comparacion de segmentacion/deteccion de personas.
 
-Compara 5 enfoques sobre las mismas escenas de muestra (ya filtradas con gaussiano,
+Compara 7 enfoques sobre las mismas escenas de muestra (ya filtradas con gaussiano,
 ver Hito 3, para no segmentar sobre el ruido de patron fijo del sensor):
   - Threshold fijo: corte manual (ver UMBRAL_FIJO_DEFAULT), igual para todas las escenas.
   - Otsu + componentes conexas: umbral automatico por escena, blobs contados y medidos.
+  - Threshold adaptativo: corte recalculado por vecindario local en vez de uno global.
   - KMeans (k=2): agrupa los pixeles por intensidad en "fondo" / "primer plano".
+  - GMM: version "blanda" de KMeans (asignacion por probabilidad, no por centroide mas cercano).
   - DBSCAN: agrupa por posicion los pixeles candidatos de Otsu, separando blobs
     cercanos y marcando pixeles sueltos como ruido (-1).
   - Watershed: separa un blob que en realidad son 2 objetos pegados (lo opuesto a lo
@@ -32,14 +34,16 @@ from lectura.log_reader import read_log_file  # noqa: E402
 from lectura.segmentacion import (  # noqa: E402
     componentes_conexas,
     segmentar_dbscan,
+    segmentar_gmm,
     segmentar_kmeans,
     segmentar_otsu,
+    segmentar_threshold_adaptativo,
     segmentar_threshold_fijo,
     segmentar_watershed,
 )
 
 DATA_DIR = ROOT / "data_extracted"
-XLSX_PATH = ROOT / "DescripcionPosiciones.xlsx"
+XLSX_PATH = ROOT / "docs" / "DescripcionPosiciones.xlsx"
 OUT_PATH = ROOT / "outputs" / "hito5" / "segmentacion_comparada.png"
 
 REGISTROS_MUESTRA = [
@@ -90,7 +94,7 @@ def main() -> None:
         if fila is not None:
             filas.append((etiqueta, fila))
 
-    fig, axes = plt.subplots(len(filas), 6, figsize=(21, 3.4 * len(filas)), constrained_layout=True)
+    fig, axes = plt.subplots(len(filas), 8, figsize=(28, 3.4 * len(filas)), constrained_layout=True)
     if len(filas) == 1:
         axes = axes.reshape(1, -1)
 
@@ -116,26 +120,42 @@ def main() -> None:
         axes[row, 2].set_title(f"Otsu + conexas\n{len(blobs)} blob(s), {area_total}px", fontsize=9)
         axes[row, 2].axis("off")
 
-        mascara_kmeans = segmentar_kmeans(gray)
-        axes[row, 3].imshow(mascara_kmeans, cmap="gray")
-        axes[row, 3].set_title(f"KMeans (k=2)\n{int((mascara_kmeans == 255).sum())}px primer plano", fontsize=9)
+        mascara_adaptativo = segmentar_threshold_adaptativo(gray)
+        axes[row, 3].imshow(mascara_adaptativo, cmap="gray")
+        axes[row, 3].set_title(
+            f"Threshold adaptativo\n{int((mascara_adaptativo == 255).sum())}px primer plano", fontsize=9
+        )
         axes[row, 3].axis("off")
+
+        mascara_kmeans = segmentar_kmeans(gray)
+        axes[row, 4].imshow(mascara_kmeans, cmap="gray")
+        axes[row, 4].set_title(f"KMeans (k=2)\n{int((mascara_kmeans == 255).sum())}px primer plano", fontsize=9)
+        axes[row, 4].axis("off")
+
+        mascara_gmm = segmentar_gmm(gray)
+        axes[row, 5].imshow(mascara_gmm, cmap="gray")
+        axes[row, 5].set_title(f"GMM (k=2)\n{int((mascara_gmm == 255).sum())}px primer plano", fontsize=9)
+        axes[row, 5].axis("off")
 
         coords, etiquetas_db = segmentar_dbscan(mascara_otsu)
         n_clusters = len(set(etiquetas_db) - {-1})
         n_ruido = int((etiquetas_db == -1).sum())
         label_img = _label_img_dbscan(gray.shape, coords, etiquetas_db)
-        axes[row, 4].imshow(label_img, cmap="tab20")
-        axes[row, 4].set_title(f"DBSCAN (sobre cand. Otsu)\n{n_clusters} cluster(s), {n_ruido}px ruido", fontsize=9)
-        axes[row, 4].axis("off")
+        axes[row, 6].imshow(label_img, cmap="tab20")
+        axes[row, 6].set_title(f"DBSCAN (sobre cand. Otsu)\n{n_clusters} cluster(s), {n_ruido}px ruido", fontsize=9)
+        axes[row, 6].axis("off")
 
         marcadores = segmentar_watershed(gray, mascara_otsu)
         n_blobs_ws = len(set(marcadores.flatten()) - {1, -1})
-        axes[row, 5].imshow(_rgb_watershed(marcadores))
-        axes[row, 5].set_title(f"Watershed (sobre masc. Otsu)\n{n_blobs_ws} blob(s) separados", fontsize=9)
-        axes[row, 5].axis("off")
+        axes[row, 7].imshow(_rgb_watershed(marcadores))
+        axes[row, 7].set_title(f"Watershed (sobre masc. Otsu)\n{n_blobs_ws} blob(s) separados", fontsize=9)
+        axes[row, 7].axis("off")
 
-    fig.suptitle("Hito 5 - Comparacion de segmentacion (threshold fijo, Otsu/conexas, KMeans, DBSCAN, watershed)", fontsize=12)
+    fig.suptitle(
+        "Hito 5 - Comparacion de segmentacion "
+        "(threshold fijo/Otsu/adaptativo, KMeans/GMM, DBSCAN, watershed)",
+        fontsize=12,
+    )
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT_PATH, dpi=150)
     print(f"Comparacion guardada en {OUT_PATH} ({len(filas)} registros)")

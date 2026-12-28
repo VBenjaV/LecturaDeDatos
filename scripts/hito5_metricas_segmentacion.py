@@ -1,8 +1,9 @@
 """Hito 5 - Metricas cuantitativas de segmentacion sobre todo el dataset.
 
-Para cada registro disponible, aplica threshold fijo, Otsu+conexas, KMeans, DBSCAN y
-watershed al frame representativo (filtrado con gaussiano) y guarda metricas para
-comparar donde coinciden y donde se diferencian los enfoques.
+Para cada registro disponible, aplica los 7 metodos (threshold fijo, Otsu+conexas,
+threshold adaptativo, KMeans, GMM, DBSCAN y watershed) al frame representativo
+(filtrado con gaussiano) y guarda metricas para comparar donde coinciden y donde se
+diferencian los enfoques.
 
 Uso:
     py scripts/hito5_metricas_segmentacion.py
@@ -24,14 +25,16 @@ from lectura.log_reader import read_log_file  # noqa: E402
 from lectura.segmentacion import (  # noqa: E402
     componentes_conexas,
     segmentar_dbscan,
+    segmentar_gmm,
     segmentar_kmeans,
     segmentar_otsu,
+    segmentar_threshold_adaptativo,
     segmentar_threshold_fijo,
     segmentar_watershed,
 )
 
 DATA_DIR = ROOT / "data_extracted"
-XLSX_PATH = ROOT / "DescripcionPosiciones.xlsx"
+XLSX_PATH = ROOT / "docs" / "DescripcionPosiciones.xlsx"
 OUT_PATH = ROOT / "outputs" / "hito5" / "metricas_segmentacion.csv"
 
 
@@ -52,8 +55,14 @@ def main() -> None:
         blobs = componentes_conexas(mascara_otsu)
         area_otsu = int((mascara_otsu == 255).sum())
 
+        mascara_adaptativo = segmentar_threshold_adaptativo(gray)
+        area_adaptativo = int((mascara_adaptativo == 255).sum())
+
         mascara_kmeans = segmentar_kmeans(gray)
         area_kmeans = int((mascara_kmeans == 255).sum())
+
+        mascara_gmm = segmentar_gmm(gray)
+        area_gmm = int((mascara_gmm == 255).sum())
 
         _, etiquetas_db = segmentar_dbscan(mascara_otsu)
         n_clusters_dbscan = len(set(etiquetas_db) - {-1})
@@ -69,9 +78,13 @@ def main() -> None:
                 "area_fijo": area_fijo,
                 "area_otsu": area_otsu,
                 "diferencia_area_fijo_otsu": abs(area_fijo - area_otsu),
+                "area_adaptativo": area_adaptativo,
+                "diferencia_area_adaptativo_otsu": abs(area_adaptativo - area_otsu),
                 "n_blobs_otsu": len(blobs),
                 "area_kmeans": area_kmeans,
                 "diferencia_area_otsu_kmeans": abs(area_otsu - area_kmeans),
+                "area_gmm": area_gmm,
+                "diferencia_area_otsu_gmm": abs(area_otsu - area_gmm),
                 "n_clusters_dbscan": n_clusters_dbscan,
                 "n_ruido_dbscan": n_ruido_dbscan,
                 "n_blobs_watershed": n_blobs_watershed,
@@ -91,11 +104,18 @@ def main() -> None:
     print(f"  Diferencia de area promedio cuando no coinciden: "
           f"{metricas.loc[metricas['diferencia_area_fijo_otsu'] > 0, 'diferencia_area_fijo_otsu'].mean():.1f}px")
 
+    print("\nThreshold adaptativo vs Otsu (corte local vs global):")
+    print(f"  Diferencia de area promedio: {metricas['diferencia_area_adaptativo_otsu'].mean():.1f}px")
+
     print("\nOtsu vs KMeans (deberian coincidir casi siempre en datos bimodales):")
     coinciden = (metricas["diferencia_area_otsu_kmeans"] == 0).sum()
     print(f"  Mascaras identicas en {coinciden}/{len(metricas)} registros ({coinciden / len(metricas):.0%})")
     print(f"  Diferencia de area promedio cuando no coinciden: "
           f"{metricas.loc[metricas['diferencia_area_otsu_kmeans'] > 0, 'diferencia_area_otsu_kmeans'].mean():.1f}px")
+
+    print("\nGMM vs Otsu (asignacion blanda vs corte duro):")
+    print(f"  Diferencia de area promedio: {metricas['diferencia_area_otsu_gmm'].mean():.1f}px "
+          f"(GMM suele dar areas mas grandes, ver Hito 5)")
 
     print("\nComponentes conexas vs DBSCAN (numero de blobs/clusters detectados):")
     mismo_conteo = (metricas["n_blobs_otsu"] == metricas["n_clusters_dbscan"]).sum()
