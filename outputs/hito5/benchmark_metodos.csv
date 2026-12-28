@@ -1,0 +1,8 @@
+﻿metodo,tiempo_ms_por_escena,memoria_pico_kb,identificacion_pct
+Threshold fijo,0.0069,121.2,84.4
+Otsu + conexas,0.0087,121.2,100.0
+Threshold adaptativo,0.0196,121.2,77.8
+KMeans,52.2803,469.8,99.8
+GMM,28.3925,202.8,23.8
+DBSCAN,4.2583,1025.2,91.2
+Watershed,0.132,437.6,48.2
