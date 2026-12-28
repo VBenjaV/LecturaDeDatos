@@ -29,7 +29,7 @@ from lectura.imagenes import colorize_small_gray, normalize_lidar_to_uint8, pick
 from lectura.log_reader import read_log_file  # noqa: E402
 
 DATA_DIR = ROOT / "data_extracted"
-XLSX_PATH = ROOT / "DescripcionPosiciones.xlsx"
+XLSX_PATH = ROOT / "docs" / "DescripcionPosiciones.xlsx"
 OUT_PATH = ROOT / "outputs" / "hito4" / "espectros_lidar.png"
 
 REGISTROS_MUESTRA = [

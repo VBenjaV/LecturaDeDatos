@@ -18,7 +18,7 @@ from lectura.dataset import build_index, logs_sin_registro  # noqa: E402
 from lectura.log_reader import read_log_file  # noqa: E402
 
 DATA_DIR = ROOT / "data_extracted"
-XLSX_PATH = ROOT / "DescripcionPosiciones.xlsx"
+XLSX_PATH = ROOT / "docs" / "DescripcionPosiciones.xlsx"
 OUT_DIR = ROOT / "outputs" / "hito1"
 
 

@@ -32,7 +32,7 @@ def _con_rotulo(img: np.ndarray, texto: str) -> np.ndarray:
     return np.vstack([franja, img])
 
 DATA_DIR = ROOT / "data_extracted"
-XLSX_PATH = ROOT / "DescripcionPosiciones.xlsx"
+XLSX_PATH = ROOT / "docs" / "DescripcionPosiciones.xlsx"
 OUT_DIR = ROOT / "outputs" / "hito2" / "imagenes"
 
 _SANITIZE_RE = re.compile(r"[^A-Za-z0-9_\-]+")

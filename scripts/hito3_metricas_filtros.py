@@ -23,7 +23,7 @@ from lectura.imagenes import normalize_to_uint8, pick_representative_frame  # no
 from lectura.log_reader import read_log_file  # noqa: E402
 
 DATA_DIR = ROOT / "data_extracted"
-XLSX_PATH = ROOT / "DescripcionPosiciones.xlsx"
+XLSX_PATH = ROOT / "docs" / "DescripcionPosiciones.xlsx"
 OUT_PATH = ROOT / "outputs" / "hito3" / "metricas_filtros.csv"
 
 

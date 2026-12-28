@@ -27,7 +27,7 @@ from lectura.imagenes import colorize_small_gray, normalize_to_uint8, pick_repre
 from lectura.log_reader import read_log_file  # noqa: E402
 
 DATA_DIR = ROOT / "data_extracted"
-XLSX_PATH = ROOT / "DescripcionPosiciones.xlsx"
+XLSX_PATH = ROOT / "docs" / "DescripcionPosiciones.xlsx"
 OUT_PATH = ROOT / "outputs" / "hito4" / "espectros_termicos.png"
 
 # mismas categorias de muestra usadas en los hitos 2 y 3, para que las figuras sean comparables

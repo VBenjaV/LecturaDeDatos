@@ -23,7 +23,7 @@ from lectura.imagenes import frame_to_image, frame_to_lidar_image, pick_represen
 from lectura.log_reader import read_log_file  # noqa: E402
 
 DATA_DIR = ROOT / "data_extracted"
-XLSX_PATH = ROOT / "DescripcionPosiciones.xlsx"
+XLSX_PATH = ROOT / "docs" / "DescripcionPosiciones.xlsx"
 OUT_PATH = ROOT / "outputs" / "hito2" / "hoja_contacto.png"
 
 # (etiqueta para la figura, substring a buscar en 'descripcion', case-insensitive)
